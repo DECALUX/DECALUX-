@@ -68,7 +68,9 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
 #muses-mark{
   position:fixed;left:22px;top:50%;transform:translateY(-50%);
   width:42px;z-index:30;cursor:pointer;text-decoration:none;
+  opacity:0;pointer-events:none;transition:opacity 1s ease;
 }
+#muses-mark.on{opacity:1;pointer-events:auto;}
 #muses-mark svg{width:100%;height:auto;display:block;}
 #muses-mark span{
   position:absolute;left:52px;top:50%;transform:translateY(-50%);
@@ -438,6 +440,7 @@ async function intro(){
   enablePlay();
   await wait(1400);
   mini.classList.add('on');
+  document.getElementById('muses-mark').classList.add('on');
 }
 intro();
 document.getElementById('muses-mark').addEventListener('click',function(e){
