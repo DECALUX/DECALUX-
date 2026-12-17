@@ -78,10 +78,9 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
 #curio{
   position:fixed;right:22px;bottom:22px;z-index:40;
   width:42px;height:42px;border-radius:50%;
-  border:1px solid rgba(245,242,234,0.4);background:transparent;
-  cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s ease;
+  border:1px solid rgba(245,242,234,0.7);background:#000;
+  cursor:pointer;opacity:1;pointer-events:auto;
 }
-#curio.on{opacity:1;pointer-events:auto;}
 #curio.live{border-color:#e8d7a2;box-shadow:0 0 12px rgba(232,215,162,0.6);}
 #curio svg{width:60%;height:60%;display:block;margin:20% auto;}
 
@@ -403,6 +402,10 @@ mini.addEventListener('mouseleave',hideQR);
 mini.addEventListener('focus',showQR);
 qrFloat.addEventListener('mouseenter',showQR);
 qrFloat.addEventListener('mouseleave',hideQR);
+qrFloat.addEventListener('click',function(e){
+  e.preventDefault();
+  document.getElementById('curio').click();
+});
 document.getElementById('curio').addEventListener('click',async function(){
   const btn=document.getElementById('curio');
   try{
