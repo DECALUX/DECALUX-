@@ -500,7 +500,7 @@ document.getElementById('muses-mark').addEventListener('click',function(e){
     var planets={red:'Mars',orange:'Mercury',yellow:'Venus',green:'Earth',teal:'Uranus',blue:'Neptune',violet:'Pluto',ochre:'Jupiter',black:'Saturn',white:'Moon'};
     var cx=innerWidth/2, cy=innerHeight/2;
     museOrder.slice().reverse().forEach(function(c,i){
-      setTimeout(function(){tone(NOTES[c]);},i*70);
+      setTimeout(function(){tone(NOTES[c]);},i*50);
     });
     keys.forEach(function(k,i){
       var c=k.dataset.c;
@@ -509,7 +509,7 @@ document.getElementById('muses-mark').addEventListener('click',function(e){
       k.style.height='34px';
       k.style.position='fixed';
       k.style.zIndex='25';
-      k.style.transition='left 0.6s ease, top 0.6s ease';
+      k.style.transition='none';
       var ang=(i/keys.length)*6.2832;
       var rad=Math.min(innerWidth,innerHeight)*0.28;
       k.style.left=(cx+Math.cos(ang)*rad-17)+'px';
@@ -519,35 +519,34 @@ document.getElementById('muses-mark').addEventListener('click',function(e){
       tag.textContent=planets[c];
       tag.style.cssText='position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:0.5rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(245,242,234,0.85);white-space:nowrap';
     });
-    var spin=0, raf;
+    var spin=0, raf, started=performance.now();
     function swirl(){
-      spin+=0.008;
+      spin+=0.035;
       keys.forEach(function(k,i){
         var ang=spin+(i/keys.length)*6.2832;
         var rad=Math.min(innerWidth,innerHeight)*0.28;
         k.style.left=(cx+Math.cos(ang)*rad-17)+'px';
         k.style.top=(cy+Math.sin(ang)*rad-17)+'px';
       });
-      raf=requestAnimationFrame(swirl);
+      if(performance.now()-started<700) raf=requestAnimationFrame(swirl);
+      else {
+        order.slice().reverse().forEach(function(c,i){setTimeout(function(){tone(NOTES[c]);},i*45);});
+        order.forEach(function(c){
+          var k=keys.find(function(x){return x.dataset.c===c;});
+          if(!k) return;
+          k.style.cssText='';
+          var m=k.querySelector('.muse'); if(m) m.remove();
+          kb.appendChild(k);
+        });
+        history.pushState({},'','/');
+      }
     }
     swirl();
-    setTimeout(function(){
-      cancelAnimationFrame(raf);
-      order.forEach(function(c){
-        var k=keys.find(function(x){return x.dataset.c===c;});
-        if(!k) return;
-        k.style.cssText='';
-        var m=k.querySelector('.muse'); if(m) m.remove();
-        kb.appendChild(k);
-      });
-      history.pushState({},'','/');
-    },2400);
     return;
   }
 
   document.body.dataset.muses='1';
   label.textContent='Investors';
-  pulse();
   order.forEach(function(c,i){
     setTimeout(function(){
       tone(NOTES[c]);
