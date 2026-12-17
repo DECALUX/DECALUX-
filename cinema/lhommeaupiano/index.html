@@ -108,6 +108,55 @@
   #home svg { width: 100%; height: auto; }
   #home:hover svg { filter: brightness(1.5) drop-shadow(0 0 14px rgba(245,242,234,0.35)); }
 
+  #banner {
+    position: fixed;
+    top: 7vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    width: min(78vw, 640px);
+    text-align: center;
+    font-size: clamp(0.95rem, 2vw, 1.25rem);
+    letter-spacing: 0.04em;
+    line-height: 1.55;
+    color: rgba(245,242,234,0.92);
+    text-shadow: 0 0 24px rgba(0,0,0,0.95);
+    pointer-events: none;
+    opacity: 1;
+  }
+
+  .langs {
+    display: flex;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .langs button {
+    background: none;
+    border: 0;
+    color: rgba(245,242,234,0.45);
+    font: inherit;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-size: 0.52rem;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+  .langs button:hover, .langs button.on { color: rgba(245,242,234,0.95); }
+
+  #cue {
+    position: absolute;
+    left: 8vw;
+    right: 8vw;
+    bottom: 7vh;
+    z-index: 22;
+    text-align: center;
+    font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+    line-height: 1.45;
+    color: #fff;
+    text-shadow: 0 0 8px #000, 0 2px 12px #000;
+    pointer-events: none;
+  }
+
   #stage { position: fixed; inset: 0; background: #000; z-index: 20; display: none; }
   #stage.open { display: block; }
   #stage iframe { width: 100%; height: 100%; border: 0; }
@@ -129,23 +178,40 @@
     <video id="trailer" muted loop playsinline preload="auto" src="/cinema/lhommeaupiano/trailer.mp4#t=3.5"></video>
   </div>
 
+  <div id="banner">L'Homme au Piano is the first FILM series. Each episode deepens.</div>
+
   <div class="page">
     <h1>L'Homme au piano</h1>
     <p class="phrase">Chacun son rythme de chagrin.</p>
 
     <div class="organism">
-      <button class="cut" data-id="1UWUDkm_qw7pkq1QNbVWqzD0aTc0etKuB" aria-label="Trauma cut">
+      <div class="cut" data-id="1UWUDkm_qw7pkq1QNbVWqzD0aTc0etKuB" role="button" tabindex="0" aria-label="Trauma cut">
         <img src="/cinema/lhommeaupiano/poster-trauma.jpg" alt="" />
         <span class="name">1 Trauma</span>
-      </button>
-      <button class="cut" data-id="1-Xtn3A7Xij8Tvkpk2yyHw7vM2fTqt42V" aria-label="Director's cut">
+        <span class="langs">
+          <button data-lang="fr" type="button">Fr</button>
+          <button data-lang="en" type="button">En</button>
+          <button data-lang="ca" type="button">Ca</button>
+        </span>
+      </div>
+      <div class="cut" data-id="1-Xtn3A7Xij8Tvkpk2yyHw7vM2fTqt42V" role="button" tabindex="0" aria-label="Director's cut">
         <img src="/cinema/lhommeaupiano/poster-director.jpg" alt="" />
         <span class="name">2 Director</span>
-      </button>
-      <button class="cut" data-id="1VCCu6lNOdtTKvfGaXPSZVBUAUaGiPD0C" aria-label="Cannes cut">
+        <span class="langs">
+          <button data-lang="fr" type="button">Fr</button>
+          <button data-lang="en" type="button">En</button>
+          <button data-lang="ca" type="button">Ca</button>
+        </span>
+      </div>
+      <div class="cut" data-id="1VCCu6lNOdtTKvfGaXPSZVBUAUaGiPD0C" role="button" tabindex="0" aria-label="Cannes cut">
         <img src="/cinema/lhommeaupiano/poster-cannes.jpg" alt="" />
         <span class="name">3 Cannes</span>
-      </button>
+        <span class="langs">
+          <button data-lang="fr" type="button">Fr</button>
+          <button data-lang="en" type="button">En</button>
+          <button data-lang="ca" type="button">Ca</button>
+        </span>
+      </div>
     </div>
 
     <a id="home" href="https://www.decalux.art" aria-label="Decalux">
@@ -167,6 +233,7 @@
   <div id="stage" role="dialog" aria-modal="true" aria-label="Film">
     <button id="close" aria-label="Close">&times;</button>
     <iframe id="player" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <div id="cue"></div>
   </div>
 
   <script>
@@ -185,22 +252,74 @@
       trailer.style.opacity = String(o);
     }, 1000);
 
+    const banner = document.getElementById('banner');
+    let b = 1;
+    setTimeout(function () {
+      const fadeBanner = setInterval(function () {
+        b *= 0.97;
+        banner.style.opacity = String(b);
+        if (b < 0.02) { banner.style.display = 'none'; clearInterval(fadeBanner); }
+      }, 200);
+    }, 4000);
+
+    const cues = { fr: [], en: [], ca: [] };
+    function loadVtt(lang, url) {
+      fetch(url).then(function (r) { return r.text(); }).then(function (t) {
+        const blocks = t.replace(/\r/g, '').split(/\n\n+/);
+        blocks.forEach(function (block) {
+          const m = block.match(/(\d{2}:\d{2}:\d{2}\.\d{3}) --> (\d{2}:\d{2}:\d{2}\.\d{3})/);
+          if (!m) return;
+          const toSec = function (s) { const p = s.split(':'); return (+p[0]) * 3600 + (+p[1]) * 60 + parseFloat(p[2]); };
+          const text = block.split('\n').slice(1).join('\n').replace(/<[^>]+>/g, '').trim();
+          if (text) cues[lang].push({ s: toSec(m[1]), e: toSec(m[2]), t: text });
+        });
+      }).catch(function () {});
+    }
+    loadVtt('en', '/cinema/lhommeaupiano/en.vtt');
+    loadVtt('fr', '/cinema/lhommeaupiano/fr.vtt');
+
     const stage = document.getElementById('stage');
     const player = document.getElementById('player');
-    function openFilm(id) {
+    const cue = document.getElementById('cue');
+    let lang = null;
+    let started = 0;
+    let ticker = null;
+
+    function openFilm(id, chosen) {
+      lang = chosen || null;
       player.src = 'https://drive.google.com/file/d/' + id + '/preview';
       stage.classList.add('open');
+      cue.textContent = lang === 'ca' ? '' : '';
+      started = performance.now();
+      clearInterval(ticker);
+      ticker = setInterval(function () {
+        if (!lang || lang === 'ca' || !cues[lang]) { cue.textContent = ''; return; }
+        const t = (performance.now() - started) / 1000;
+        const hit = cues[lang].find(function (c) { return t >= c.s && t <= c.e; });
+        cue.textContent = hit ? hit.t : '';
+      }, 200);
       var go = stage.requestFullscreen || stage.webkitRequestFullscreen;
       if (go) go.call(stage);
     }
     function closeFilm() {
       stage.classList.remove('open');
       player.src = '';
+      cue.textContent = '';
+      clearInterval(ticker);
       var exit = document.exitFullscreen || document.webkitExitFullscreen;
       if (document.fullscreenElement && exit) exit.call(document);
     }
     document.querySelectorAll('.cut').forEach(function (btn) {
-      btn.addEventListener('click', function () { openFilm(btn.dataset.id); });
+      btn.addEventListener('click', function () { openFilm(btn.dataset.id, lang); });
+    });
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        lang = b.dataset.lang;
+        document.querySelectorAll('.langs button').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        openFilm(b.closest('.cut').dataset.id, lang);
+      });
     });
     document.getElementById('close').addEventListener('click', closeFilm);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFilm(); });
