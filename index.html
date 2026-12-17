@@ -75,15 +75,6 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
 /* ─────────── MINI ELEPHANT → APP ─────────── */
 #mini{position:relative;margin-top:clamp(1.2rem,3.5vh,2.6rem);width:clamp(48px,6.5vw,72px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.2s ease;cursor:pointer;z-index:2;outline:none;}
 #mini.on{opacity:1;pointer-events:auto;}
-#curio{
-  position:fixed;right:22px;bottom:22px;z-index:40;
-  width:42px;height:42px;border-radius:50%;
-  border:1px solid rgba(245,242,234,0.7);background:#000;
-  cursor:pointer;opacity:1;pointer-events:auto;
-}
-#curio.live{border-color:#e8d7a2;box-shadow:0 0 12px rgba(232,215,162,0.6);}
-#curio svg{width:60%;height:60%;display:block;margin:20% auto;}
-
 #muses-mark{
   position:fixed;left:22px;top:50%;transform:translateY(-50%);
   width:42px;z-index:30;cursor:pointer;text-decoration:none;
@@ -167,12 +158,6 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
   <span>Muses</span>
 </a>
 <div id="flash"></div>
-<button id="curio" aria-label="Curio">
-  <svg viewBox="0 0 24 24" fill="none" stroke="rgba(245,242,234,0.85)" stroke-width="1.6">
-    <rect x="9" y="3" width="6" height="11" rx="3"/>
-    <path d="M6 11a6 6 0 0 0 12 0M12 17v4"/>
-  </svg>
-</button>
 
 <!-- ─────────── THE ONE PAGE ─────────── -->
 <div id="stage">
@@ -404,26 +389,7 @@ qrFloat.addEventListener('mouseenter',showQR);
 qrFloat.addEventListener('mouseleave',hideQR);
 qrFloat.addEventListener('click',function(e){
   e.preventDefault();
-  document.getElementById('curio').click();
-});
-document.getElementById('curio').addEventListener('click',async function(){
-  const btn=document.getElementById('curio');
-  try{
-    await navigator.mediaDevices.getUserMedia({audio:true});
-    btn.classList.add('live');
-    function say(){
-      const u=new SpeechSynthesisUtterance('Hello, I love you. Password please.');
-      const voices=speechSynthesis.getVoices();
-      const pick=voices.find(v=>/natural|premium|samantha|karen|moira|fiona/i.test(v.name))
-        ||voices.find(v=>v.lang&&v.lang.indexOf('en')===0);
-      if(pick) u.voice=pick;
-      u.rate=0.9; u.pitch=1.02;
-      speechSynthesis.cancel();
-      speechSynthesis.speak(u);
-    }
-    if(speechSynthesis.getVoices().length) say();
-    else speechSynthesis.addEventListener('voiceschanged',say,{once:true});
-  }catch(err){}
+  location.href=APP_DOWNLOAD_URL;
 });
 mini.addEventListener('click',e=>{ if(!mini.classList.contains('qr-on')){e.preventDefault();tone(130.81);showQR();} });
 mini.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();showQR();} });
@@ -493,7 +459,6 @@ async function intro(){
   await wait(1400);
   mini.classList.add('on');
   document.getElementById('muses-mark').classList.add('on');
-  document.getElementById('curio').classList.add('on');
 }
 intro();
 document.addEventListener('pointerdown',function unlock(){
