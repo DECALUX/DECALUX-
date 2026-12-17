@@ -166,7 +166,7 @@
 
   <div id="stage" role="dialog" aria-modal="true" aria-label="Film">
     <button id="close" aria-label="Close">&times;</button>
-    <iframe id="player" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <iframe id="player" allow="autoplay; fullscreen; encrypted-media" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 
   <script>
@@ -188,25 +188,20 @@
     const stage = document.getElementById('stage');
     const player = document.getElementById('player');
     function openFilm(id) {
+      var url = 'https://drive.google.com/file/d/' + id + '/view';
       player.src = 'https://drive.google.com/file/d/' + id + '/preview';
       stage.classList.add('open');
-      var go = stage.requestFullscreen || stage.webkitRequestFullscreen;
-      if (go) go.call(stage);
+      window.open(url, '_blank', 'noopener');
     }
     function closeFilm() {
       stage.classList.remove('open');
       player.src = '';
-      var exit = document.exitFullscreen || document.webkitExitFullscreen;
-      if (document.fullscreenElement && exit) exit.call(document);
     }
     document.querySelectorAll('.cut').forEach(function (btn) {
       btn.addEventListener('click', function () { openFilm(btn.dataset.id); });
     });
     document.getElementById('close').addEventListener('click', closeFilm);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFilm(); });
-    document.addEventListener('fullscreenchange', function () {
-      if (!document.fullscreenElement) closeFilm();
-    });
   </script>
 </body>
 </html>
