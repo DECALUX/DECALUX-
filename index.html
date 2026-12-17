@@ -386,6 +386,9 @@ document.addEventListener('pointerdown',e=>{ if(!mini.contains(e.target))mini.cl
 async function intro(){
   await wait(400);
   kb.style.opacity='1';
+  ['red','orange','yellow','green','teal','blue','violet','ochre','black','white'].forEach(function(c,i){
+    setTimeout(function(){tone(NOTES[c]);},i*70);
+  });
   await wait(100);
   keys.forEach((k,i)=>setTimeout(()=>k.classList.add('dim'),i*90));
   await wait(1800);
