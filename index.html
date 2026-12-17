@@ -577,8 +577,8 @@ document.getElementById('muses-mark').addEventListener('click',function(e){
       var k=keys.find(function(x){return x.dataset.c===c;});
       if(!k) return;
       k.style.background=hues[c];
-      k.style.boxShadow='none';
-      k.style.borderColor='transparent';
+      k.style.border='1px solid '+hues[c];
+      k.style.boxShadow='0 0 30px '+hues[c]+'88, 0 0 60px '+hues[c]+'44';
       if(!k.querySelector('.muse')){
         var s=document.createElement('span');
         s.className='muse';

@@ -9,12 +9,7 @@
   html,body{height:100%;background:#000;color:rgba(245,242,234,0.92);font-family:Georgia,serif}
   #stage{width:100vw;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center}
   #keyboard{display:flex;gap:clamp(6px,1.2vw,14px);align-items:flex-end}
-  .key{border-radius:3px 3px 5px 5px;width:clamp(28px,3.5vw,50px);position:relative}
-  .key-dot{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.35)}
-    position:absolute;top:-28px;left:50%;transform:translateX(-50%);
-    font-size:0.52rem;letter-spacing:0.22em;text-transform:uppercase;
-    color:rgba(245,242,234,0.8);white-space:nowrap;font-family:Georgia,serif;
-  }
+  .key{border-radius:3px 3px 5px 5px;position:relative;width:clamp(28px,3.5vw,50px)}
   .key:nth-child(1){height:clamp(70px,9vw,120px)}
   .key:nth-child(2){height:clamp(82px,10.5vw,140px)}
   .key:nth-child(3){height:clamp(90px,11.5vw,155px)}
@@ -25,21 +20,23 @@
   .key:nth-child(8){height:clamp(85px,10.8vw,145px)}
   .key:nth-child(9){height:clamp(92px,11.8vw,158px)}
   .key:nth-child(10){height:clamp(75px,9.5vw,130px)}
-  .key[data-c="black"]{background:#111111}
-  .key[data-c="red"]{background:#d01212}
-  .key[data-c="orange"]{background:#e85d04}
-  .key[data-c="yellow"]{background:#e6b800}
-  .key[data-c="green"]{background:#1e8a3a}
-  .key[data-c="teal"]{background:#0e8a82}
-  .key[data-c="blue"]{background:#1a4fbf}
-  .key[data-c="indigo"]{background:#4b0082}
-  .key[data-c="violet"]{background:#7b2cbf}
-  .key[data-c="white"]{background:#f4f1ea}
+  .key-dot{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.5)}
+  .muse{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,242,234,0.8);white-space:nowrap}
+  .key[data-c="black"]{background:#111111;border:1px solid #3a3a3a;box-shadow:0 0 30px rgba(80,80,80,0.5)}
+  .key[data-c="red"]{background:#d01212;border:1px solid #e03030;box-shadow:0 0 30px rgba(208,18,18,0.55)}
+  .key[data-c="orange"]{background:#e85d04;border:1px solid #ff7a1a;box-shadow:0 0 30px rgba(232,93,4,0.55)}
+  .key[data-c="yellow"]{background:#e6b800;border:1px solid #ffd24a;box-shadow:0 0 30px rgba(230,184,0,0.5)}
+  .key[data-c="green"]{background:#1e8a3a;border:1px solid #2da852;box-shadow:0 0 30px rgba(30,138,58,0.55)}
+  .key[data-c="teal"]{background:#0e8a82;border:1px solid #1aa89e;box-shadow:0 0 30px rgba(14,138,130,0.55)}
+  .key[data-c="blue"]{background:#1a4fbf;border:1px solid #2a64e0;box-shadow:0 0 30px rgba(26,79,191,0.55)}
+  .key[data-c="indigo"]{background:#4b0082;border:1px solid #6a1eb0;box-shadow:0 0 30px rgba(75,0,130,0.55)}
+  .key[data-c="violet"]{background:#7b2cbf;border:1px solid #9444e0;box-shadow:0 0 30px rgba(123,44,191,0.55)}
+  .key[data-c="white"]{background:#f4f1ea;border:1px solid #ffffff;box-shadow:0 0 30px rgba(244,241,234,0.45)}
   #side{position:fixed;left:22px;top:50%;transform:translateY(-50%);width:42px;text-decoration:none}
   #side svg{width:100%;height:auto;display:block}
   #side span{position:absolute;left:52px;top:50%;transform:translateY(-50%);letter-spacing:0.34em;text-transform:uppercase;font-size:0.58rem;color:rgba(245,242,234,0);white-space:nowrap;transition:color 0.4s ease}
   #side:hover span{color:rgba(245,242,234,0.85)}
-  #home{position:fixed;bottom:22px;width:46px}
+  #home{position:relative;margin-top:clamp(1.2rem,3.5vh,2.6rem);width:clamp(48px,6.5vw,72px)}
   #home svg{width:100%;height:auto}
 </style>
 </head>
@@ -57,13 +54,13 @@
       <div class="key" data-c="violet"><span class="muse">Education</span><div class="key-dot"></div></div>
       <div class="key" data-c="white"><span class="muse">Management</span><div class="key-dot"></div></div>
     </div>
-    <a id="side" href="https://www.decalux.art" aria-label="Investors">
-      <svg viewBox="0 0 500 380" fill="none"><ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="6"/><ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="6"/><path d="M220 152 C216 190 210 240 204 290" stroke="rgba(248,245,238,0.85)" stroke-width="5" fill="none"/><path d="M268 155 C270 193 272 246 274 294" stroke="rgba(248,245,238,0.85)" stroke-width="5" fill="none"/></svg>
-      <span>Investors</span>
-    </a>
     <a id="home" href="https://www.decalux.art" aria-label="Decalux">
       <svg viewBox="0 0 500 380" fill="none"><ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><path d="M220 152 C216 190 210 240 204 290" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/><path d="M268 155 C270 193 272 246 274 294" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/></svg>
     </a>
   </div>
+  <a id="side" href="https://www.decalux.art" aria-label="Investors">
+    <svg viewBox="0 0 500 380" fill="none"><ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="6"/><ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="6"/><path d="M220 152 C216 190 210 240 204 290" stroke="rgba(248,245,238,0.85)" stroke-width="5" fill="none"/><path d="M268 155 C270 193 272 246 274 294" stroke="rgba(248,245,238,0.85)" stroke-width="5" fill="none"/></svg>
+    <span>Investors</span>
+  </a>
 </body>
 </html>
