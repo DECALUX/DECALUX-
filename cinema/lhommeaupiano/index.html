@@ -131,13 +131,13 @@
       <img src="poster1.png" alt="Trauma cut. Poster by Anthony Russo." />
       <span class="name">Trauma</span>
     </button>
-    <button class="cut" data-id="1VCCu6lNOdtTKvfGaXPSZVBUAUaGiPD0C" aria-label="Cannes cut">
-      <img src="poster2.jpg" alt="Cannes cut. Poster by Anthony Russo." />
-      <span class="name">Cannes</span>
-    </button>
     <button class="cut" data-id="1-Xtn3A7Xij8Tvkpk2yyHw7vM2fTqt42V" aria-label="Director's cut">
       <img src="poster3.png" alt="Director's cut. Poster by Anthony Russo." />
       <span class="name">Director</span>
+    </button>
+    <button class="cut" data-id="1VCCu6lNOdtTKvfGaXPSZVBUAUaGiPD0C" aria-label="Cannes cut">
+      <img src="poster2.jpg" alt="Cannes cut. Poster by Anthony Russo." />
+      <span class="name">Cannes</span>
     </button>
   </div>
 
@@ -164,6 +164,7 @@
 
   <script>
     const trailer = document.getElementById('trailer');
+    trailer.currentTime = 3;
     trailer.play().catch(() => {});
     let o = 1;
     const fade = setInterval(() => {
