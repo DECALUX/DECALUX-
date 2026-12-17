@@ -356,6 +356,10 @@ function sendMessage(e){
 /* ─────────── PLAYABLE KEYBOARD ─────────── */
 function playKey(k){
   const c=k.dataset.c;
+  if(document.body.dataset.muses){
+    location.href={black:'/cinema',red:'/literature',orange:'/theatre',yellow:'/sound',green:'/architecture',teal:'/photography',blue:'/art',ochre:'/world',violet:'/education',white:'/management'}[c];
+    return;
+  }
   tone(NOTES[c]);
   k.classList.add('pressed-anim');
   setTimeout(()=>k.classList.remove('pressed-anim'),260);
@@ -539,6 +543,15 @@ document.getElementById('muses-mark').addEventListener('click',function(e){
     },i*70);
   });
   setTimeout(function(){
+    var names={black:'Cinema',red:'Literature',orange:'Theatre',yellow:'Sound',green:'Architecture',teal:'Photography',blue:'Art',ochre:'World',violet:'Education',white:'Management'};
+    keys.forEach(function(k){
+      if(k.querySelector('.muse')) return;
+      var s=document.createElement('span');
+      s.className='muse';
+      s.textContent=names[k.dataset.c];
+      s.style.cssText='position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:0.52rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,242,234,0.85);white-space:nowrap';
+      k.appendChild(s);
+    });
     kb.classList.add('muses');
     history.pushState({},'','/muses');
   },order.length*70+160);
