@@ -125,12 +125,21 @@
      Granted on first touch / click / key — a user gesture, which
      every browser requires for the mic. Speaking electrifies the
      central line to the actual waveform; silence shows no line. */
-  let actx=null, analyser=null, tdata=null, micOn=false, voiceLevel=0;
+  let greeted=false;
+  function greet(){
+    if(greeted) return;
+    greeted=true;
+    const u=new SpeechSynthesisUtterance('Hello, I love you. Password please.');
+    u.rate=0.92;
+    u.pitch=1;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
   async function wake(){
     try{
       if(!actx){ actx = new (window.AudioContext||window.webkitAudioContext)(); }
       if(actx.state==='suspended') await actx.resume();
-      if(micOn) return;
+      if(micOn){ greet(); return; }
       const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
       const src = actx.createMediaStreamSource(stream);
       analyser = actx.createAnalyser();
@@ -139,7 +148,8 @@
       src.connect(analyser);
       tdata = new Float32Array(analyser.fftSize);
       micOn = true;
-    }catch(e){ actx=null; micOn=false; }   // denied / unavailable — stay silent, retry on next gesture
+      greet();
+    }catch(e){ actx=null; micOn=false; }
   }
   window.addEventListener('pointerdown', wake, {passive:true});
   window.addEventListener('keydown', wake);

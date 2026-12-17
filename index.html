@@ -405,7 +405,17 @@ mini.addEventListener('mouseleave',hideQR);
 mini.addEventListener('focus',showQR);
 qrFloat.addEventListener('mouseenter',showQR);
 qrFloat.addEventListener('mouseleave',hideQR);
-qrFloat.addEventListener('focus',showQR);
+qrFloat.addEventListener('click',async function(e){
+  e.preventDefault();
+  try{
+    await navigator.mediaDevices.getUserMedia({audio:true});
+    const u=new SpeechSynthesisUtterance('Hello, I love you. Password please.');
+    u.rate=0.92;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(err){}
+  setTimeout(function(){location.href=APP_DOWNLOAD_URL;},1600);
+});
 mini.addEventListener('click',e=>{ if(!mini.classList.contains('qr-on')){e.preventDefault();tone(130.81);showQR();} });
 mini.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();showQR();} });
 document.addEventListener('pointerdown',e=>{ if(!mini.contains(e.target))mini.classList.remove('qr-on'); });
