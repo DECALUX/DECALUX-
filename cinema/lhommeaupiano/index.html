@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#000000" />
+<title>L'Homme au piano</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #000; color: rgba(245,242,234,0.92); font-family: Georgia, serif; }
+  body { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4vh 4vw 6vh; }
+  h1 { font-weight: 400; letter-spacing: 0.42em; text-transform: uppercase; font-size: clamp(0.72rem, 1.6vw, 1rem); margin-bottom: clamp(1.6rem, 4vh, 2.8rem); }
+  .cuts { display: flex; gap: clamp(16px, 3vw, 40px); align-items: flex-end; justify-content: center; width: 100%; max-width: 1400px; }
+  .cut { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; width: min(28vw, 340px); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .cut img { width: 100%; height: auto; display: block; transition: transform 0.4s ease, filter 0.4s ease; }
+  .cut:hover img, .cut:focus-visible img { transform: translateY(-4px); filter: brightness(1.08); }
+  .cut:focus-visible { outline: none; }
+  .label { letter-spacing: 0.32em; text-transform: uppercase; font-size: 0.62rem; color: rgba(245,242,234,0.55); }
+  #stage { position: fixed; inset: 0; background: #000; z-index: 20; display: none; }
+  #stage.open { display: block; }
+  #stage iframe { width: 100%; height: 100%; border: 0; background: #000; }
+  #close { position: absolute; top: 16px; right: 18px; z-index: 21; background: none; border: 0; color: rgba(245,242,234,0.7); font: 28px/1 Georgia, serif; cursor: pointer; }
+  #close:hover { color: #fff; }
+  @media (max-width: 720px) {
+    .cuts { flex-direction: column; align-items: center; }
+    .cut { width: min(78vw, 360px); }
+  }
+</style>
+</head>
+<body>
+  <h1>L'Homme au piano</h1>
+  <div class="cuts">
+    <button class="cut" data-id="1UWUDkm_qw7pkq1QNbVWqzD0aTc0etKuB" aria-label="Trauma cut">
+      <img src="poster1.png" alt="Trauma cut. Poster by Anthony Russo." />
+      <span class="label">Trauma cut</span>
+    </button>
+    <button class="cut" data-id="1VCCu6lNOdtTKvfGaXPSZVBUAUaGiPD0C" aria-label="Cannes cut">
+      <img src="poster2.jpg" alt="Cannes cut. Poster by Anthony Russo." />
+      <span class="label">Cannes cut</span>
+    </button>
+    <button class="cut" data-id="1-Xtn3A7Xij8Tvkpk2yyHw7vM2fTqt42V" aria-label="Director's cut">
+      <img src="poster3.png" alt="Director's cut. Poster by Anthony Russo." />
+      <span class="label">Director's cut</span>
+    </button>
+  </div>
+  <div id="stage" role="dialog" aria-modal="true" aria-label="Film">
+    <button id="close" aria-label="Close">&times;</button>
+    <iframe id="player" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+  <script>
+    const stage = document.getElementById('stage');
+    const player = document.getElementById('player');
+    function openFilm(id) {
+      player.src = 'https://drive.google.com/file/d/' + id + '/preview';
+      stage.classList.add('open');
+      const go = stage.requestFullscreen || stage.webkitRequestFullscreen;
+      if (go) go.call(stage);
+    }
+    function closeFilm() {
+      stage.classList.remove('open');
+      player.src = '';
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (document.fullscreenElement && exit) exit.call(document);
+    }
+    document.querySelectorAll('.cut').forEach(btn => {
+      btn.addEventListener('click', () => openFilm(btn.dataset.id));
+    });
+    document.getElementById('close').addEventListener('click', closeFilm);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFilm(); });
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) closeFilm();
+    });
+  </script>
+</body>
+</html>
