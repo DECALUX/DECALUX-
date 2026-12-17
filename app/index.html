@@ -129,13 +129,13 @@
   function greet(){
     if(greeted) return;
     greeted=true;
-    const u=new SpeechSynthesisUtterance('Hello, I love you. Password please.');
+    const u=new SpeechSynthesisUtterance('Hello.');
     const voices=speechSynthesis.getVoices();
-    const pick=voices.find(v=>/natural|premium|samantha|karen|moira|fiona/i.test(v.name))
-      ||voices.find(v=>v.lang&&v.lang.indexOf('en')===0);
+    const pick=voices.find(v=>/daniel|alex|fred|male|david/i.test(v.name)&&/en/.test(v.lang))
+      ||voices.find(v=>/en/.test(v.lang));
     if(pick) u.voice=pick;
-    u.rate=0.9;
-    u.pitch=1.02;
+    u.rate=0.82;
+    u.pitch=0.85;
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
