@@ -539,7 +539,7 @@ document.getElementById('muses-mark').addEventListener('click',function(e){
       var s=k.querySelector('.muse');
       if(!s){s=document.createElement('span');s.className='muse';k.appendChild(s);}
       s.textContent=names[k.dataset.c];
-      s.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:0.42rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,242,234,0.9);font-family:Georgia,serif;pointer-events:none;text-align:center;padding:2px';
+      s.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:0.48rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(245,242,234,0.92);font-family:Georgia,serif;pointer-events:none;writing-mode:vertical-rl;transform:rotate(180deg)';
     });
     document.body.dataset.muses='1';
     history.pushState({},'','/muses');
