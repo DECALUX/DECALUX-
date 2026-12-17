@@ -433,6 +433,7 @@ async function intro(){
 
   for(let c of ['red','green','blue']){
     const k=rgbKeys[c];
+    try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); }catch(e){}
     tone(NOTES[c]);
     k.classList.remove('dim');
     k.classList.add('lit');
@@ -485,6 +486,11 @@ async function intro(){
   document.getElementById('muses-mark').classList.add('on');
 }
 intro();
+document.addEventListener('pointerdown',function unlock(){
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); actx.resume(); }catch(e){}
+  ['red','green','blue'].forEach(function(c,i){ setTimeout(function(){ tone(NOTES[c]); }, i*220); });
+  document.removeEventListener('pointerdown',unlock);
+},{once:true});
 document.getElementById('muses-mark').addEventListener('click',function(e){
   e.preventDefault();
   var order=['red','orange','yellow','green','teal','blue','violet','ochre','black','white'];
