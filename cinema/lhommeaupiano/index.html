@@ -188,10 +188,8 @@
     const stage = document.getElementById('stage');
     const player = document.getElementById('player');
     function openFilm(id) {
-      var url = 'https://drive.google.com/file/d/' + id + '/view';
       player.src = 'https://drive.google.com/file/d/' + id + '/preview';
       stage.classList.add('open');
-      window.open(url, '_blank', 'noopener');
     }
     function closeFilm() {
       stage.classList.remove('open');
