@@ -63,7 +63,10 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
 
 /* ─────────── MINI ELEPHANT → APP ─────────── */
 #mini{position:relative;margin-top:clamp(1.2rem,3.5vh,2.6rem);width:clamp(48px,6.5vw,72px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.2s ease;cursor:pointer;z-index:2;outline:none;}
-#mini.on{opacity:1;pointer-events:auto;}
+#mini.mic-on::after{
+  content:'';position:absolute;top:-6px;right:-6px;width:9px;height:9px;border-radius:50%;
+  background:#e8d7a2;box-shadow:0 0 8px rgba(232,215,162,0.8);
+}
 
 #muses-mark{
   position:fixed;left:22px;top:50%;transform:translateY(-50%);
@@ -407,14 +410,23 @@ qrFloat.addEventListener('mouseenter',showQR);
 qrFloat.addEventListener('mouseleave',hideQR);
 qrFloat.addEventListener('click',async function(e){
   e.preventDefault();
+  e.stopPropagation();
   try{
     await navigator.mediaDevices.getUserMedia({audio:true});
-    const u=new SpeechSynthesisUtterance('Hello, I love you. Password please.');
-    u.rate=0.92;
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
+    mini.classList.add('mic-on');
+    function say(){
+      const u=new SpeechSynthesisUtterance('Hello, I love you. Password please.');
+      const voices=speechSynthesis.getVoices();
+      const pick=voices.find(v=>/natural|premium|samantha|karen|moira|fiona/i.test(v.name))
+        ||voices.find(v=>v.lang&&v.lang.indexOf('en')===0);
+      if(pick) u.voice=pick;
+      u.rate=0.9; u.pitch=1.02;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    }
+    if(speechSynthesis.getVoices().length) say();
+    else speechSynthesis.addEventListener('voiceschanged',say,{once:true});
   }catch(err){}
-  setTimeout(function(){location.href=APP_DOWNLOAD_URL;},1600);
 });
 mini.addEventListener('click',e=>{ if(!mini.classList.contains('qr-on')){e.preventDefault();tone(130.81);showQR();} });
 mini.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();showQR();} });

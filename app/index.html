@@ -130,8 +130,12 @@
     if(greeted) return;
     greeted=true;
     const u=new SpeechSynthesisUtterance('Hello, I love you. Password please.');
-    u.rate=0.92;
-    u.pitch=1;
+    const voices=speechSynthesis.getVoices();
+    const pick=voices.find(v=>/natural|premium|samantha|karen|moira|fiona/i.test(v.name))
+      ||voices.find(v=>v.lang&&v.lang.indexOf('en')===0);
+    if(pick) u.voice=pick;
+    u.rate=0.9;
+    u.pitch=1.02;
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
