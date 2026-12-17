@@ -445,9 +445,30 @@ async function intro(){
 intro();
 document.getElementById('muses-mark').addEventListener('click',function(e){
   e.preventDefault();
-  var f=document.getElementById('flash');
-  f.classList.add('on');
-  setTimeout(function(){location.href='/muses';},220);
+  if(document.body.dataset.muses) return;
+  document.body.dataset.muses='1';
+  var order=['red','orange','yellow','green','teal','blue','violet','ochre','black','white'];
+  var museOrder=['black','red','orange','yellow','green','teal','blue','violet','ochre','white'];
+  var hues={black:'#111',red:'#d01212',orange:'#e85d04',yellow:'#e6b800',green:'#1e8a3a',teal:'#0e8a82',blue:'#1a4fbf',violet:'#6b21c4',ochre:'#c4841a',white:'#f4f1ea'};
+  order.forEach(function(c,i){
+    setTimeout(function(){
+      tone(NOTES[c]);
+      var k=keys.find(function(x){return x.dataset.c===c;});
+      if(k){k.classList.add('lit');setTimeout(function(){k.classList.remove('lit');},120);}
+    },i*70);
+  });
+  setTimeout(function(){
+    var kb=document.getElementById('keyboard');
+    museOrder.forEach(function(c){
+      var k=keys.find(function(x){return x.dataset.c===c;});
+      if(!k) return;
+      k.style.background=hues[c];
+      k.style.boxShadow='none';
+      k.style.borderColor='transparent';
+      kb.appendChild(k);
+    });
+    history.pushState({},'','/muses');
+  },order.length*70+160);
 });
 </script>
 </body>
