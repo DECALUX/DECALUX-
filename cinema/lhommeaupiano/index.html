@@ -8,41 +8,58 @@
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; background: #000; color: rgba(245,242,234,0.92); font-family: Georgia, serif; }
-  body { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  body { min-height: 100dvh; }
   ::selection { background: rgba(245,242,234,0.18); color: #fff; }
 
-  #trailer {
+  #bg {
     position: fixed;
     inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  #trailer {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: 0;
     opacity: 1;
-    pointer-events: none;
+    display: block;
   }
-  .page { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+  .page {
+    position: relative;
+    z-index: 2;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translateZ(0);
+    isolation: isolate;
+  }
 
   h1 {
     font-weight: 400;
     letter-spacing: 0.42em;
     text-transform: uppercase;
     font-size: clamp(0.68rem, 1.5vw, 0.92rem);
-    color: rgba(245,242,234,0.78);
+    color: rgba(245,242,234,0.9);
+    text-shadow: 0 0 24px rgba(0,0,0,0.9);
   }
   .phrase {
     margin-top: 0.7rem;
     font-style: italic;
     letter-spacing: 0.08em;
     font-size: clamp(0.72rem, 1.3vw, 0.88rem);
-    color: rgba(245,242,234,0.38);
+    color: rgba(245,242,234,0.55);
+    text-shadow: 0 0 18px rgba(0,0,0,0.9);
   }
 
   .organism {
     position: relative;
     width: min(92vw, 1080px);
-    height: min(62vh, 620px);
-    margin: clamp(1.4rem, 4vh, 2.6rem) 0;
+    height: min(64vh, 640px);
+    margin: clamp(1.2rem, 3.5vh, 2.2rem) 0;
   }
   .cut {
     position: absolute;
@@ -60,101 +77,91 @@
     width: 100%;
     height: auto;
     display: block;
-    transition: transform 1.2s ease, filter 1.2s ease;
     animation: breath 7.2s ease-in-out infinite;
   }
-  .cut:nth-child(1) { left: 50%; top: 0; width: min(30%, 280px); transform: translateX(-50%); }
-  .cut:nth-child(1) img { animation-delay: 0s; }
-  .cut:nth-child(2) { left: 6%; bottom: 0; width: min(30%, 280px); }
+  .cut:nth-child(1) { left: 50%; top: 0; width: min(32%, 300px); transform: translateX(-50%); }
+  .cut:nth-child(2) { left: 4%; bottom: 0; width: min(32%, 300px); }
   .cut:nth-child(2) img { animation-delay: -2.4s; }
-  .cut:nth-child(3) { right: 6%; bottom: 0; width: min(30%, 280px); }
+  .cut:nth-child(3) { right: 4%; bottom: 0; width: min(32%, 300px); }
   .cut:nth-child(3) img { animation-delay: -4.8s; }
-  .cut:hover img, .cut:focus-visible img { transform: scale(1.035); filter: brightness(1.1); }
-  .cut:focus-visible { outline: none; }
+  .cut:hover img { filter: brightness(1.08); }
 
   .name {
-    margin-top: 12px;
+    margin-top: 10px;
     letter-spacing: 0.34em;
     text-transform: uppercase;
     font-size: 0.58rem;
-    color: rgba(245,242,234,0);
-    transition: color 0.6s ease;
-    white-space: nowrap;
+    color: rgba(245,242,234,0.62);
+    text-shadow: 0 0 12px rgba(0,0,0,0.95);
   }
-  .cut:hover .name, .cut:focus-visible .name { color: rgba(245,242,234,0.72); }
 
   @keyframes breath {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.018); }
+    50% { transform: scale(1.016); }
   }
 
   #home {
     display: flex;
-    align-items: center;
-    justify-content: center;
     width: clamp(42px, 5.4vw, 62px);
     text-decoration: none;
-    outline: none;
   }
-  #home svg { display: block; width: 100%; height: auto; transition: filter 0.45s ease; }
-  #home:hover svg, #home:focus-visible svg { filter: brightness(1.5) drop-shadow(0 0 14px rgba(245,242,234,0.35)); }
+  #home svg { width: 100%; height: auto; }
+  #home:hover svg { filter: brightness(1.5) drop-shadow(0 0 14px rgba(245,242,234,0.35)); }
 
   #stage { position: fixed; inset: 0; background: #000; z-index: 20; display: none; }
   #stage.open { display: block; }
-  #stage iframe { width: 100%; height: 100%; border: 0; background: #000; }
+  #stage iframe { width: 100%; height: 100%; border: 0; }
   #close {
     position: absolute; top: 14px; right: 16px; z-index: 21;
     background: none; border: 0; color: rgba(245,242,234,0.55);
     font: 28px/1 Georgia, serif; cursor: pointer;
   }
-  #close:hover { color: #fff; }
 
   @media (max-width: 720px) {
-    body { overflow: auto; padding: 6vh 0 4vh; }
-    .organism { width: 78vw; height: auto; display: flex; flex-direction: column; align-items: center; gap: 2.4rem; margin: 2.4rem 0 1.6rem; }
+    .page { padding: 6vh 0 4vh; justify-content: flex-start; }
+    .organism { width: 78vw; height: auto; display: flex; flex-direction: column; align-items: center; gap: 2rem; }
     .cut, .cut:nth-child(1), .cut:nth-child(2), .cut:nth-child(3) { position: static; width: 100%; transform: none; }
-    .name { color: rgba(245,242,234,0.5); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cut img { animation: none; }
   }
 </style>
 </head>
 <body>
-  <video id="trailer" autoplay muted loop playsinline preload="auto" src="trailer.mp4"></video>
-  <div class="page">
-  <h1>L'Homme au piano</h1>
-  <p class="phrase">Chacun son rythme de chagrin.</p>
-
-  <div class="organism">
-    <button class="cut" data-id="1UWUDkm_qw7pkq1QNbVWqzD0aTc0etKuB" aria-label="Trauma cut">
-      <img src="poster1.png" alt="Trauma cut. Poster by Anthony Russo." />
-      <span class="name">Trauma</span>
-    </button>
-    <button class="cut" data-id="1-Xtn3A7Xij8Tvkpk2yyHw7vM2fTqt42V" aria-label="Director's cut">
-      <img src="poster3.png" alt="Director's cut. Poster by Anthony Russo." />
-      <span class="name">Director</span>
-    </button>
-    <button class="cut" data-id="1VCCu6lNOdtTKvfGaXPSZVBUAUaGiPD0C" aria-label="Cannes cut">
-      <img src="poster2.jpg" alt="Cannes cut. Poster by Anthony Russo." />
-      <span class="name">Cannes</span>
-    </button>
+  <div id="bg">
+    <video id="trailer" muted loop playsinline preload="auto" src="trailer.mp4#t=3.5"></video>
   </div>
 
-  <a id="home" href="https://www.decalux.art" aria-label="Decalux">
-    <svg viewBox="0 0 500 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="4"/>
-      <ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="4"/>
-      <circle cx="326" cy="75" r="3.5" stroke="rgba(248,245,238,0.85)" stroke-width="3"/>
-      <path d="M338 96 C360 108 375 130 368 162 C362 188 345 200 350 218" stroke="rgba(248,245,238,0.85)" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M296 68 C278 52 268 72 282 88 C288 95 296 90 296 68Z" stroke="rgba(248,245,238,0.75)" stroke-width="3" fill="none"/>
-      <path d="M178 118 C160 124 148 136 152 148" stroke="rgba(248,245,238,0.6)" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M220 152 C216 190 210 240 204 290 C202 310 200 330 198 358" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M244 155 C242 195 240 248 238 295 C236 318 235 338 234 362" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M268 155 C270 193 272 246 274 294 C275 318 276 340 278 365" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M292 152 C298 190 304 243 310 290 C313 314 315 336 318 362" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    </svg>
-  </a>
+  <div class="page">
+    <h1>L'Homme au piano</h1>
+    <p class="phrase">Chacun son rythme de chagrin.</p>
+
+    <div class="organism">
+      <button class="cut" data-id="1UWUDkm_qw7pkq1QNbVWqzD0aTc0etKuB" aria-label="Trauma cut">
+        <img src="poster1.png" alt="Trauma cut" />
+        <span class="name">1 Trauma</span>
+      </button>
+      <button class="cut" data-id="1-Xtn3A7Xij8Tvkpk2yyHw7vM2fTqt42V" aria-label="Director's cut">
+        <img src="poster3.png" alt="Director's cut" />
+        <span class="name">2 Director</span>
+      </button>
+      <button class="cut" data-id="1VCCu6lNOdtTKvfGaXPSZVBUAUaGiPD0C" aria-label="Cannes cut">
+        <img src="poster2.jpg" alt="Cannes cut" />
+        <span class="name">3 Cannes</span>
+      </button>
+    </div>
+
+    <a id="home" href="https://www.decalux.art" aria-label="Decalux">
+      <svg viewBox="0 0 500 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="4"/>
+        <ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="4"/>
+        <circle cx="326" cy="75" r="3.5" stroke="rgba(248,245,238,0.85)" stroke-width="3"/>
+        <path d="M338 96 C360 108 375 130 368 162 C362 188 345 200 350 218" stroke="rgba(248,245,238,0.85)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M296 68 C278 52 268 72 282 88 C288 95 296 90 296 68Z" stroke="rgba(248,245,238,0.75)" stroke-width="3" fill="none"/>
+        <path d="M178 118 C160 124 148 136 152 148" stroke="rgba(248,245,238,0.6)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M220 152 C216 190 210 240 204 290 C202 310 200 330 198 358" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M244 155 C242 195 240 248 238 295 C236 318 235 338 234 362" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M268 155 C270 193 272 246 274 294 C275 318 276 340 278 365" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M292 152 C298 190 304 243 310 290 C313 314 315 336 318 362" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </a>
   </div>
 
   <div id="stage" role="dialog" aria-modal="true" aria-label="Film">
@@ -164,13 +171,18 @@
 
   <script>
     const trailer = document.getElementById('trailer');
-    trailer.currentTime = 3;
-    trailer.play().catch(() => {});
+    function begin() {
+      if (trailer.currentTime < 3) trailer.currentTime = 3.5;
+      trailer.play().catch(function () {});
+    }
+    trailer.addEventListener('loadedmetadata', begin);
+    trailer.addEventListener('canplay', begin);
+    begin();
+
     let o = 1;
-    const fade = setInterval(() => {
+    setInterval(function () {
       o *= 0.99;
-      trailer.style.opacity = o;
-      if (o < 0.04) clearInterval(fade);
+      trailer.style.opacity = String(o);
     }, 1000);
 
     const stage = document.getElementById('stage');
@@ -178,21 +190,21 @@
     function openFilm(id) {
       player.src = 'https://drive.google.com/file/d/' + id + '/preview';
       stage.classList.add('open');
-      const go = stage.requestFullscreen || stage.webkitRequestFullscreen;
+      var go = stage.requestFullscreen || stage.webkitRequestFullscreen;
       if (go) go.call(stage);
     }
     function closeFilm() {
       stage.classList.remove('open');
       player.src = '';
-      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      var exit = document.exitFullscreen || document.webkitExitFullscreen;
       if (document.fullscreenElement && exit) exit.call(document);
     }
-    document.querySelectorAll('.cut').forEach(btn => {
-      btn.addEventListener('click', () => openFilm(btn.dataset.id));
+    document.querySelectorAll('.cut').forEach(function (btn) {
+      btn.addEventListener('click', function () { openFilm(btn.dataset.id); });
     });
     document.getElementById('close').addEventListener('click', closeFilm);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFilm(); });
-    document.addEventListener('fullscreenchange', () => {
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFilm(); });
+    document.addEventListener('fullscreenchange', function () {
       if (!document.fullscreenElement) closeFilm();
     });
   </script>
