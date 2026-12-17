@@ -395,6 +395,7 @@ async function intro(){
 
   for(let c of ['red','green','blue']){
     const k=rgbKeys[c];
+    tone(NOTES[c]);
     k.classList.remove('dim');
     k.classList.add('lit');
     await wait(180);
@@ -458,26 +459,51 @@ document.getElementById('muses-mark').addEventListener('click',function(e){
   if(document.body.dataset.muses){
     document.body.dataset.muses='';
     label.textContent='Muses';
+    var planets={red:'Mars',orange:'Mercury',yellow:'Venus',green:'Earth',teal:'Uranus',blue:'Neptune',violet:'Pluto',ochre:'Jupiter',black:'Saturn',white:'Moon'};
+    var cx=innerWidth/2, cy=innerHeight/2;
     museOrder.slice().reverse().forEach(function(c,i){
-      setTimeout(function(){
-        tone(NOTES[c]);
-        var k=keys.find(function(x){return x.dataset.c===c;});
-        if(k){k.style.borderRadius='50%';setTimeout(function(){k.style.borderRadius='';},180);}
-      },i*70);
+      setTimeout(function(){tone(NOTES[c]);},i*70);
     });
+    keys.forEach(function(k,i){
+      var c=k.dataset.c;
+      k.style.borderRadius='50%';
+      k.style.width='34px';
+      k.style.height='34px';
+      k.style.position='fixed';
+      k.style.zIndex='25';
+      k.style.transition='left 0.6s ease, top 0.6s ease';
+      var ang=(i/keys.length)*6.2832;
+      var rad=Math.min(innerWidth,innerHeight)*0.28;
+      k.style.left=(cx+Math.cos(ang)*rad-17)+'px';
+      k.style.top=(cy+Math.sin(ang)*rad-17)+'px';
+      var tag=k.querySelector('.muse');
+      if(!tag){tag=document.createElement('span');tag.className='muse';k.appendChild(tag);}
+      tag.textContent=planets[c];
+      tag.style.cssText='position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:0.5rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(245,242,234,0.85);white-space:nowrap';
+    });
+    var spin=0, raf;
+    function swirl(){
+      spin+=0.008;
+      keys.forEach(function(k,i){
+        var ang=spin+(i/keys.length)*6.2832;
+        var rad=Math.min(innerWidth,innerHeight)*0.28;
+        k.style.left=(cx+Math.cos(ang)*rad-17)+'px';
+        k.style.top=(cy+Math.sin(ang)*rad-17)+'px';
+      });
+      raf=requestAnimationFrame(swirl);
+    }
+    swirl();
     setTimeout(function(){
+      cancelAnimationFrame(raf);
       order.forEach(function(c){
         var k=keys.find(function(x){return x.dataset.c===c;});
         if(!k) return;
-        k.style.background='';
-        k.style.boxShadow='';
-        k.style.borderColor='';
-        k.style.borderRadius='';
+        k.style.cssText='';
         var m=k.querySelector('.muse'); if(m) m.remove();
         kb.appendChild(k);
       });
       history.pushState({},'','/');
-    },museOrder.length*70+200);
+    },2400);
     return;
   }
 
