@@ -9,7 +9,12 @@
   html,body{height:100%;background:#000;color:rgba(245,242,234,0.92);font-family:Georgia,serif}
   #stage{width:100vw;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center}
   #keyboard{display:flex;gap:clamp(6px,1.2vw,14px);align-items:flex-end}
-  .key{border-radius:3px 3px 5px 5px;width:clamp(28px,3.5vw,50px)}
+  .key{border-radius:3px 3px 5px 5px;width:clamp(28px,3.5vw,50px);position:relative}
+  .muse{
+    position:absolute;top:-28px;left:50%;transform:translateX(-50%);
+    font-size:0.52rem;letter-spacing:0.22em;text-transform:uppercase;
+    color:rgba(245,242,234,0.8);white-space:nowrap;font-family:Georgia,serif;
+  }
   .key:nth-child(1){height:clamp(70px,9vw,120px)}
   .key:nth-child(2){height:clamp(82px,10.5vw,140px)}
   .key:nth-child(3){height:clamp(90px,11.5vw,155px)}
@@ -37,16 +42,16 @@
 <body>
   <div id="stage">
     <div id="keyboard" aria-label="Muses">
-      <div class="key" data-c="black"></div>
-      <div class="key" data-c="red"></div>
-      <div class="key" data-c="orange"></div>
-      <div class="key" data-c="yellow"></div>
-      <div class="key" data-c="green"></div>
-      <div class="key" data-c="teal"></div>
-      <div class="key" data-c="blue"></div>
-      <div class="key" data-c="indigo"></div>
-      <div class="key" data-c="violet"></div>
-      <div class="key" data-c="white"></div>
+      <div class="key" data-c="black"><span class="muse">Strategist</span></div>
+      <div class="key" data-c="red"><span class="muse">Scribe</span></div>
+      <div class="key" data-c="orange"><span class="muse">Visionary</span></div>
+      <div class="key" data-c="yellow"><span class="muse">Lens</span></div>
+      <div class="key" data-c="green"><span class="muse">Echo</span></div>
+      <div class="key" data-c="teal"><span class="muse">Mask</span></div>
+      <div class="key" data-c="blue"><span class="muse">Builder</span></div>
+      <div class="key" data-c="indigo"><span class="muse">Oracle</span></div>
+      <div class="key" data-c="violet"><span class="muse">Flame</span></div>
+      <div class="key" data-c="white"><span class="muse">Sage</span></div>
     </div>
     <a id="home" href="https://www.decalux.art" aria-label="Decalux">
       <svg viewBox="0 0 500 380" fill="none"><ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><path d="M220 152 C216 190 210 240 204 290" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/><path d="M268 155 C270 193 272 246 274 294" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/></svg>

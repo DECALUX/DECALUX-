@@ -468,6 +468,14 @@ document.getElementById('muses-mark').addEventListener('click',function(e){
       k.style.background=hues[c];
       k.style.boxShadow='none';
       k.style.borderColor='transparent';
+      var names={black:'Strategist',red:'Scribe',orange:'Visionary',yellow:'Lens',green:'Echo',teal:'Mask',blue:'Builder',ochre:'Oracle',violet:'Flame',white:'Sage'};
+      if(!k.querySelector('.muse')){
+        var s=document.createElement('span');
+        s.className='muse';
+        s.textContent=names[c];
+        s.style.cssText='position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,242,234,0.8);white-space:nowrap';
+        k.appendChild(s);
+      }
       kb.appendChild(k);
     });
     history.pushState({},'','/muses');
