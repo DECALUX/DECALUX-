@@ -483,7 +483,11 @@ async function intro(){
   mini.classList.add('on');
 }
 /* ─────────── MUSE FLOATS ON HOVER ─────────── */
-const LANDERS={blue:'/film',violet:'/poetry',green:'/lit',teal:'/sound'};
+const LANDERS={
+  red:'/manifesto', orange:'/idea', yellow:'/curiosity', green:'/lit',
+  teal:'/sound', blue:'/film', violet:'/poetry', ochre:'/film',
+  black:'/rule', white:'/write'
+};
 const muse=document.getElementById('muse-float');
 const museName=document.getElementById('muse-name');
 function showMuse(k){
@@ -491,8 +495,8 @@ function showMuse(k){
   const s=SECTIONS[c]; if(!s) return;
   museName.textContent=s.title;
   museName.style.color=s.accent;
-  museName.href=LANDERS[c]||'#';
-  museName.onclick=LANDERS[c]?null:(e=>{e.preventDefault();openSection(c);});
+  museName.href=LANDERS[c];
+  museName.onclick=null;
   const r=k.getBoundingClientRect();
   muse.style.left=(r.left+r.width/2)+'px';
   muse.style.top=(r.top-28)+'px';
