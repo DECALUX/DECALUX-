@@ -546,8 +546,17 @@ document.getElementById('muses-mark').addEventListener('click',function(e){
       if(performance.now()-started<700) raf=requestAnimationFrame(swirl);
       else {
         order.slice().reverse().forEach(function(c,i){setTimeout(function(){tone(NOTES[c]);},i*45);});
-        keys.forEach(function(k){k.style.cssText='';var m=k.querySelector('.muse');if(m)m.remove();});
+        order.forEach(function(c){
+          var k=keys.find(function(x){return x.dataset.c===c;});
+          if(!k) return;
+          k.removeAttribute('style');
+          k.classList.remove('lit','pressed');
+          k.classList.add('dim');
+          var m=k.querySelector('.muse'); if(m) m.remove();
+          kb.appendChild(k);
+        });
         kb.classList.remove('muses');
+        kb.style.opacity='1';
         history.pushState({},'','/');
       }
     }
