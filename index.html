@@ -492,16 +492,9 @@ async function intro(){
 }
 /* ─────────── MUSE FLOATS ON HOVER ─────────── */
 const LANDERS={
-  red:'/film',
-  orange:'/poetry',
-  yellow:'/lit',
-  green:'/sound',
-  teal:'/cinema/lhommeaupiano',
-  blue:'https://drive.google.com/file/d/14f_gs9Lo0hbkhB3V73zOXukznneO1MvI/view',
-  violet:'/film',
-  ochre:'/poetry',
-  black:'/poetry',
-  white:'/lit'
+  red:'/manifesto', orange:'/idea', yellow:'/curiosity', green:'/lit',
+  teal:'/sound', blue:'/film', violet:'/poetry', ochre:'/film',
+  black:'/rule', white:'/write'
 };
 const muse=document.getElementById('muse-float');
 const museName=document.getElementById('muse-name');
@@ -529,25 +522,14 @@ const gate=document.getElementById('gate');
 const gateForm=document.getElementById('gate-form');
 const gatePass=document.getElementById('gate-pass');
 const gateNote=document.getElementById('gate-note');
-let elephantShown=false, elephantTimer=null, walking=false, wx=0, wy=0, vx=0.7;
 function appearElephant(){
   if(elephantShown) return;
   elephantShown=true;
-  wx=innerWidth*0.08; wy=innerHeight*0.72;
   walker.style.display='block';
-  walker.style.left=wx+'px';
-  walker.style.top=wy+'px';
-  walking=true;
-  requestAnimationFrame(stepElephant);
+  walker.style.left='18px';
+  walker.style.bottom='18px';
+  walker.style.top='auto';
   elephantTimer=setTimeout(vanishElephant,3000);
-}
-function stepElephant(){
-  if(!walking) return;
-  wx+=vx;
-  if(wx<8||wx>innerWidth-70) vx=-vx;
-  walker.style.left=wx+'px';
-  walker.style.transform=vx<0?'scaleX(-1)':'';
-  requestAnimationFrame(stepElephant);
 }
 function vanishElephant(){
   clearTimeout(elephantTimer);
