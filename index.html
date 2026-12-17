@@ -448,11 +448,41 @@ async function intro(){
 intro();
 document.getElementById('muses-mark').addEventListener('click',function(e){
   e.preventDefault();
-  if(document.body.dataset.muses) return;
-  document.body.dataset.muses='1';
   var order=['red','orange','yellow','green','teal','blue','violet','ochre','black','white'];
   var museOrder=['black','red','orange','yellow','green','teal','blue','ochre','violet','white'];
   var hues={black:'#111111',red:'#d01212',orange:'#e85d04',yellow:'#e6b800',green:'#1e8a3a',teal:'#0e8a82',blue:'#1a4fbf',ochre:'#4b0082',violet:'#7b2cbf',white:'#f4f1ea'};
+  var names={black:'Strategist',red:'Scribe',orange:'Visionary',yellow:'Lens',green:'Echo',teal:'Mask',blue:'Builder',ochre:'Oracle',violet:'Flame',white:'Sage'};
+  var label=document.querySelector('#muses-mark span');
+  var kb=document.getElementById('keyboard');
+
+  if(document.body.dataset.muses){
+    document.body.dataset.muses='';
+    label.textContent='Muses';
+    museOrder.slice().reverse().forEach(function(c,i){
+      setTimeout(function(){
+        tone(NOTES[c]);
+        var k=keys.find(function(x){return x.dataset.c===c;});
+        if(k){k.style.borderRadius='50%';setTimeout(function(){k.style.borderRadius='';},180);}
+      },i*70);
+    });
+    setTimeout(function(){
+      order.forEach(function(c){
+        var k=keys.find(function(x){return x.dataset.c===c;});
+        if(!k) return;
+        k.style.background='';
+        k.style.boxShadow='';
+        k.style.borderColor='';
+        k.style.borderRadius='';
+        var m=k.querySelector('.muse'); if(m) m.remove();
+        kb.appendChild(k);
+      });
+      history.pushState({},'','/');
+    },museOrder.length*70+200);
+    return;
+  }
+
+  document.body.dataset.muses='1';
+  label.textContent='Investors';
   order.forEach(function(c,i){
     setTimeout(function(){
       tone(NOTES[c]);
@@ -461,14 +491,12 @@ document.getElementById('muses-mark').addEventListener('click',function(e){
     },i*70);
   });
   setTimeout(function(){
-    var kb=document.getElementById('keyboard');
     museOrder.forEach(function(c){
       var k=keys.find(function(x){return x.dataset.c===c;});
       if(!k) return;
       k.style.background=hues[c];
       k.style.boxShadow='none';
       k.style.borderColor='transparent';
-      var names={black:'Strategist',red:'Scribe',orange:'Visionary',yellow:'Lens',green:'Echo',teal:'Mask',blue:'Builder',ochre:'Oracle',violet:'Flame',white:'Sage'};
       if(!k.querySelector('.muse')){
         var s=document.createElement('span');
         s.className='muse';

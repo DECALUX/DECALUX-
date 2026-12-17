@@ -35,6 +35,10 @@
   .key[data-c="indigo"]{background:#4b0082}
   .key[data-c="violet"]{background:#7b2cbf}
   .key[data-c="white"]{background:#f4f1ea}
+  #side{position:fixed;left:22px;top:50%;transform:translateY(-50%);width:42px;text-decoration:none}
+  #side svg{width:100%;height:auto;display:block}
+  #side span{position:absolute;left:52px;top:50%;transform:translateY(-50%);letter-spacing:0.34em;text-transform:uppercase;font-size:0.58rem;color:rgba(245,242,234,0);white-space:nowrap;transition:color 0.4s ease}
+  #side:hover span{color:rgba(245,242,234,0.85)}
   #home{position:fixed;bottom:22px;width:46px}
   #home svg{width:100%;height:auto}
 </style>
@@ -53,6 +57,10 @@
       <div class="key" data-c="violet"><span class="muse">Flame</span></div>
       <div class="key" data-c="white"><span class="muse">Sage</span></div>
     </div>
+    <a id="side" href="https://www.decalux.art" aria-label="Investors">
+      <svg viewBox="0 0 500 380" fill="none"><ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="6"/><ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="6"/><path d="M220 152 C216 190 210 240 204 290" stroke="rgba(248,245,238,0.85)" stroke-width="5" fill="none"/><path d="M268 155 C270 193 272 246 274 294" stroke="rgba(248,245,238,0.85)" stroke-width="5" fill="none"/></svg>
+      <span>Investors</span>
+    </a>
     <a id="home" href="https://www.decalux.art" aria-label="Decalux">
       <svg viewBox="0 0 500 380" fill="none"><ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><path d="M220 152 C216 190 210 240 204 290" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/><path d="M268 155 C270 193 272 246 274 294" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/></svg>
     </a>
