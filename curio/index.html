@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Curio — Decalux</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#000;color:rgba(245,242,234,0.92);font-family:Georgia,serif}
+  body{display:flex;align-items:center;justify-content:center;text-align:center}
+  #line{font-size:clamp(1.1rem,2.6vw,1.8rem);letter-spacing:0.04em;opacity:0;transition:opacity 1s ease}
+  #line.on{opacity:1}
+  a{position:fixed;bottom:22px;width:46px}
+  a svg{width:100%;height:auto}
+</style>
+</head>
+<body>
+  <p id="line">Hello, I love you. Password please.</p>
+  <a href="https://www.decalux.art" aria-label="Decalux">
+    <svg viewBox="0 0 500 380" fill="none"><ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><path d="M220 152 C216 190 210 240 204 290" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/><path d="M268 155 C270 193 272 246 274 294" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/></svg>
+  </a>
+  <script>
+    async function begin(){
+      try{ await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){}
+      document.getElementById('line').classList.add('on');
+      function say(){
+        var u=new SpeechSynthesisUtterance('Hello, I love you. Password please.');
+        var voices=speechSynthesis.getVoices();
+        var pick=voices.find(function(v){return /natural|premium|samantha|karen|moira|fiona/i.test(v.name);})
+          ||voices.find(function(v){return v.lang&&v.lang.indexOf('en')===0;});
+        if(pick) u.voice=pick;
+        u.rate=0.9;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+      }
+      if(speechSynthesis.getVoices().length) say();
+      else speechSynthesis.addEventListener('voiceschanged',say,{once:true});
+    }
+    document.addEventListener('click',begin,{once:true});
+    begin();
+  </script>
+</body>
+</html>

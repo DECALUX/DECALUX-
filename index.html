@@ -375,7 +375,7 @@ function enablePlay(){
 /* elephant → floating sun QR: scan it on a phone, or click to open the app in the browser */
 const qrFloat=document.createElement('a');
 qrFloat.id='qr-float';
-qrFloat.href=APP_DOWNLOAD_URL;
+qrFloat.href='/curio';
 qrFloat.setAttribute('aria-label','Open the Decalux app');
 qrFloat.innerHTML='<span class="qr-sun">'+renderQrSvg(APP_DOWNLOAD_URL)+'</span>';
 mini.appendChild(qrFloat);
@@ -389,7 +389,7 @@ qrFloat.addEventListener('mouseenter',showQR);
 qrFloat.addEventListener('mouseleave',hideQR);
 qrFloat.addEventListener('click',function(e){
   e.preventDefault();
-  location.href=APP_DOWNLOAD_URL;
+  location.href='/curio';
 });
 mini.addEventListener('click',e=>{ if(!mini.classList.contains('qr-on')){e.preventDefault();tone(130.81);showQR();} });
 mini.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();showQR();} });
