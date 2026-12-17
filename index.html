@@ -134,6 +134,7 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
 #walker{
   position:fixed;z-index:45;width:54px;cursor:pointer;
   filter:drop-shadow(0 0 6px rgba(0,0,0,0.6));
+  display:none;
 }
 #walker svg{width:100%;height:auto;display:block;}
 #walker.face-l{transform:scaleX(-1);}
@@ -379,12 +380,19 @@ function sendMessage(e){
 }
 
 /* ─────────── PLAYABLE KEYBOARD ─────────── */
+const LANDERS={
+  blue:'/film',
+  violet:'/poetry',
+  green:'/lit',
+  teal:'/sound'
+};
 function playKey(k){
   const c=k.dataset.c;
   tone(NOTES[c]);
   k.classList.add('pressed-anim');
   setTimeout(()=>k.classList.remove('pressed-anim'),260);
-  setTimeout(()=>openSection(c),230);
+  if(LANDERS[c]){ setTimeout(()=>{location.href=LANDERS[c];},200); }
+  else setTimeout(()=>openSection(c),230);
 }
 function enablePlay(){
   kb.classList.add('playable');
@@ -485,13 +493,12 @@ function showMuse(k){
   const s=SECTIONS[c]; if(!s) return;
   museT.textContent=s.title;
   museT.style.color=s.accent;
-  museB.innerHTML=s.body.replace(/<form[\s\S]*<\/form>/,'<p>Write.</p>');
+  museB.textContent='';
   const r=k.getBoundingClientRect();
-  let x=r.left+r.width/2;
-  let y=r.top-16;
-  muse.style.left=Math.max(16,Math.min(x-120,innerWidth-300))+'px';
-  muse.style.top=Math.max(12,y-90)+'px';
+  muse.style.left=Math.max(12,r.left+r.width/2-70)+'px';
+  muse.style.top=Math.max(8,r.top-36)+'px';
   muse.classList.add('on');
+  appearElephant();
 }
 function hideMuse(){muse.classList.remove('on');}
 keys.forEach(k=>{
@@ -508,33 +515,33 @@ const gate=document.getElementById('gate');
 const gateForm=document.getElementById('gate-form');
 const gatePass=document.getElementById('gate-pass');
 const gateNote=document.getElementById('gate-note');
-let wx=40, wy=innerHeight*0.62, vx=0.55, vy=0.18;
-function walk(){
-  wx+=vx; wy+=vy;
-  if(wx<8||wx>innerWidth-62){vx=-vx; walker.classList.toggle('face-l',vx<0);}
-  if(wy<8||wy>innerHeight-70) vy=-vy;
-  walker.style.left=wx+'px';
-  walker.style.top=wy+'px';
-  requestAnimationFrame(walk);
+let elephantShown=false, elephantTimer=null;
+function appearElephant(){
+  if(elephantShown) return;
+  elephantShown=true;
+  walker.style.display='block';
+  walker.style.left=(innerWidth*0.12)+'px';
+  walker.style.top=(innerHeight*0.7)+'px';
+  elephantTimer=setTimeout(vanishElephant,3000);
 }
-walk();
-function openGate(){gate.classList.add('open');gateNote.textContent='';gatePass.value='';setTimeout(()=>gatePass.focus(),200);}
-function closeGate(){gate.classList.remove('open');}
+function vanishElephant(){
+  clearTimeout(elephantTimer);
+  walker.style.display='none';
+  gate.classList.remove('open');
+}
+function openGate(){gate.classList.add('open');gateNote.textContent='';gatePass.value='';setTimeout(()=>gatePass.focus(),80);}
 walker.addEventListener('click',e=>{e.stopPropagation();openGate();});
-walker.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGate();}});
 gateForm.addEventListener('submit',e=>{
   e.preventDefault();
   if(gatePass.value===PASSWORD){
     gateNote.textContent='Entered.';
-    sessionStorage.setItem('decalux-entry','1');
-    setTimeout(()=>{closeGate();location.href=APP_DOWNLOAD_URL;},600);
+    setTimeout(()=>{vanishElephant();location.href='/film';},400);
   }else{
     gateNote.textContent='No.';
-    gatePass.value='';
+    vanishElephant();
   }
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGate();});
-gate.addEventListener('click',e=>{if(e.target===gate)closeGate();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gate.classList.remove('open');});
 
 intro();
 </script>
