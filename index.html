@@ -306,28 +306,26 @@ function buildAppQr(){
 
 /* ─────────── SECTIONS — edit your copy here ─────────── */
 const SECTIONS={
-  red:{title:'Manifesto',accent:'#e05548',
-    body:'<p>We monetize <em>curiosity</em>. Not attention &mdash; curiosity. The one resource that grows when it is spent.</p>'},
-  orange:{title:'The Idea',accent:'#e08a3c',
-    body:'<p>Every era produces one or two ideas that &mdash; in retrospect &mdash; seem <em>obvious</em>. Decalux is this era&rsquo;s.</p>'},
-  yellow:{title:'Curiosity',accent:'#d8c44a',
-    body:'<p>The first platform built to map and certify human curiosity at <em>civilizational scale</em>.</p>'},
-  green:{title:'The Map',accent:'#4aa873',
-    body:'<p>A living atlas of what humanity wants to know &mdash; drawn in real time, one question at a time.</p>'},
-  teal:{title:'Certify',accent:'#3cb0a2',
-    body:'<p>Your curiosity, certified. A permanent record of the questions you asked <em>before the world did</em>.</p>'},
-  blue:{title:'History',accent:'#5078d8',
-    body:'<p>Are you part of History? <em>With Decalux, everyone is.</em></p>'},
-  violet:{title:'The Vision',accent:'#9a5ce0',
-    body:'<p>The chair. The home. The printing press. The library. The internet. <em>Decalux.</em></p>'},
-  ochre:{title:'The Elephant',accent:'#d8a83c',
-    body:'<p>Memory on stilts. The elephant forgets nothing &mdash; and from now on, neither does your curiosity.</p>'},
-  black:{title:'The Rule',accent:'#9a9a9a',
-    body:'<p><em>One dollar. Once. For life.</em> No subscriptions. No tiers. No asking twice.</p>'},
-  white:{title:'Write',accent:'#f0efe8',
-    body:'<form id="msg-form" onsubmit="sendMessage(event)" autocomplete="off">'+
-         '<textarea id="msg-text" rows="6" aria-label="Message"></textarea>'+
-         '<div class="send-hint">&#8984; / ctrl + &#8629; to send</div></form>'},
+  red:{title:'Film',accent:'#e05548',
+    body:'<p>L&rsquo;Homme au piano. Imaginary Kittens. The Elephant.</p>'},
+  orange:{title:'Poetry',accent:'#e08a3c',
+    body:'<p>Kalabash. The Red Marlin.</p>'},
+  yellow:{title:'Lit',accent:'#d8c44a',
+    body:'<p>Green Birds.</p>'},
+  green:{title:'Sound',accent:'#4aa873',
+    body:'<p>The LP.</p>'},
+  teal:{title:"L'Homme au piano",accent:'#3cb0a2',
+    body:'<p>The three cuts.</p>'},
+  blue:{title:'Imaginary Kittens',accent:'#5078d8',
+    body:'<p>Paris.</p>'},
+  violet:{title:'The Elephant',accent:'#9a5ce0',
+    body:'<p>Memory on stilts.</p>'},
+  ochre:{title:'Kalabash',accent:'#d8a83c',
+    body:'<p>The poem.</p>'},
+  black:{title:'Red Marlin',accent:'#9a9a9a',
+    body:'<p>Final draft.</p>'},
+  white:{title:'Green Birds',accent:'#f0efe8',
+    body:'<p>The novella.</p>'},
   app:{title:'',accent:'#f0efe8',body:''},
   dollar:{title:'',accent:'#f0efe8',
     body:'<div class="dollar-glyph">$1</div>'+
@@ -494,9 +492,16 @@ async function intro(){
 }
 /* ─────────── MUSE FLOATS ON HOVER ─────────── */
 const LANDERS={
-  red:'/manifesto', orange:'/idea', yellow:'/curiosity', green:'/lit',
-  teal:'/sound', blue:'/film', violet:'/poetry', ochre:'/film',
-  black:'/rule', white:'/write'
+  red:'/film',
+  orange:'/poetry',
+  yellow:'/lit',
+  green:'/sound',
+  teal:'/cinema/lhommeaupiano',
+  blue:'https://drive.google.com/file/d/14f_gs9Lo0hbkhB3V73zOXukznneO1MvI/view',
+  violet:'/film',
+  ochre:'/poetry',
+  black:'/poetry',
+  white:'/lit'
 };
 const muse=document.getElementById('muse-float');
 const museName=document.getElementById('muse-name');
