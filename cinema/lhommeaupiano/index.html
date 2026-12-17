@@ -11,6 +11,18 @@
   body { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
   ::selection { background: rgba(245,242,234,0.18); color: #fff; }
 
+  #trailer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 1;
+    pointer-events: none;
+  }
+  .page { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; }
+
   h1 {
     font-weight: 400;
     letter-spacing: 0.42em;
@@ -109,6 +121,8 @@
 </style>
 </head>
 <body>
+  <video id="trailer" autoplay muted loop playsinline preload="auto" src="trailer.mp4"></video>
+  <div class="page">
   <h1>L'Homme au piano</h1>
   <p class="phrase">Chacun son rythme de chagrin.</p>
 
@@ -141,6 +155,7 @@
       <path d="M292 152 C298 190 304 243 310 290 C313 314 315 336 318 362" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
     </svg>
   </a>
+  </div>
 
   <div id="stage" role="dialog" aria-modal="true" aria-label="Film">
     <button id="close" aria-label="Close">&times;</button>
@@ -148,6 +163,15 @@
   </div>
 
   <script>
+    const trailer = document.getElementById('trailer');
+    trailer.play().catch(() => {});
+    let o = 1;
+    const fade = setInterval(() => {
+      o *= 0.99;
+      trailer.style.opacity = o;
+      if (o < 0.04) clearInterval(fade);
+    }, 1000);
+
     const stage = document.getElementById('stage');
     const player = document.getElementById('player');
     function openFilm(id) {
