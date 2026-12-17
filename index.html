@@ -63,10 +63,15 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
 
 /* ─────────── MINI ELEPHANT → APP ─────────── */
 #mini{position:relative;margin-top:clamp(1.2rem,3.5vh,2.6rem);width:clamp(48px,6.5vw,72px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.2s ease;cursor:pointer;z-index:2;outline:none;}
-#mini.mic-on::after{
-  content:'';position:absolute;top:-6px;right:-6px;width:9px;height:9px;border-radius:50%;
-  background:#e8d7a2;box-shadow:0 0 8px rgba(232,215,162,0.8);
+#curio{
+  position:fixed;right:22px;bottom:22px;z-index:40;
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(245,242,234,0.4);background:transparent;
+  cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s ease;
 }
+#curio.on{opacity:1;pointer-events:auto;}
+#curio.live{border-color:#e8d7a2;box-shadow:0 0 12px rgba(232,215,162,0.6);}
+#curio svg{width:60%;height:60%;display:block;margin:20% auto;}
 
 #muses-mark{
   position:fixed;left:22px;top:50%;transform:translateY(-50%);
@@ -151,6 +156,12 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
   <span>Muses</span>
 </a>
 <div id="flash"></div>
+<button id="curio" aria-label="Curio">
+  <svg viewBox="0 0 24 24" fill="none" stroke="rgba(245,242,234,0.85)" stroke-width="1.6">
+    <rect x="9" y="3" width="6" height="11" rx="3"/>
+    <path d="M6 11a6 6 0 0 0 12 0M12 17v4"/>
+  </svg>
+</button>
 
 <!-- ─────────── THE ONE PAGE ─────────── -->
 <div id="stage">
@@ -408,12 +419,11 @@ mini.addEventListener('mouseleave',hideQR);
 mini.addEventListener('focus',showQR);
 qrFloat.addEventListener('mouseenter',showQR);
 qrFloat.addEventListener('mouseleave',hideQR);
-qrFloat.addEventListener('click',async function(e){
-  e.preventDefault();
-  e.stopPropagation();
+document.getElementById('curio').addEventListener('click',async function(){
+  const btn=document.getElementById('curio');
   try{
     await navigator.mediaDevices.getUserMedia({audio:true});
-    mini.classList.add('mic-on');
+    btn.classList.add('live');
     function say(){
       const u=new SpeechSynthesisUtterance('Hello, I love you. Password please.');
       const voices=speechSynthesis.getVoices();
@@ -496,6 +506,7 @@ async function intro(){
   await wait(1400);
   mini.classList.add('on');
   document.getElementById('muses-mark').classList.add('on');
+  document.getElementById('curio').classList.add('on');
 }
 intro();
 document.addEventListener('pointerdown',function unlock(){
