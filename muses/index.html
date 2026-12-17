@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Muses — Decalux</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#000;color:rgba(245,242,234,0.92);font-family:Georgia,serif}
+  #stage{width:100vw;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #keyboard{display:flex;gap:clamp(6px,1.2vw,14px);align-items:flex-end}
+  .key{border-radius:3px 3px 5px 5px;width:clamp(28px,3.5vw,50px)}
+  .key:nth-child(1){height:clamp(70px,9vw,120px)}
+  .key:nth-child(2){height:clamp(82px,10.5vw,140px)}
+  .key:nth-child(3){height:clamp(90px,11.5vw,155px)}
+  .key:nth-child(4){height:clamp(78px,10vw,135px)}
+  .key:nth-child(5){height:clamp(95px,12vw,165px)}
+  .key:nth-child(6){height:clamp(88px,11vw,150px)}
+  .key:nth-child(7){height:clamp(72px,9.2vw,125px)}
+  .key:nth-child(8){height:clamp(85px,10.8vw,145px)}
+  .key:nth-child(9){height:clamp(92px,11.8vw,158px)}
+  .key:nth-child(10){height:clamp(75px,9.5vw,130px)}
+  .key[data-c="black"]{background:#111;border:1px solid #3a3a3a}
+  .key[data-c="red"]{background:#d01212}
+  .key[data-c="orange"]{background:#e85d04}
+  .key[data-c="yellow"]{background:#e6b800}
+  .key[data-c="green"]{background:#1e8a3a}
+  .key[data-c="teal"]{background:#0e8a82}
+  .key[data-c="blue"]{background:#1a4fbf}
+  .key[data-c="violet"]{background:#6b21c4}
+  .key[data-c="ochre"]{background:#c4841a}
+  .key[data-c="white"]{background:#f4f1ea}
+  #home{position:fixed;bottom:22px;width:46px}
+  #home svg{width:100%;height:auto}
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div id="keyboard" aria-label="Muses">
+      <div class="key" data-c="black"></div>
+      <div class="key" data-c="red"></div>
+      <div class="key" data-c="orange"></div>
+      <div class="key" data-c="yellow"></div>
+      <div class="key" data-c="green"></div>
+      <div class="key" data-c="teal"></div>
+      <div class="key" data-c="blue"></div>
+      <div class="key" data-c="violet"></div>
+      <div class="key" data-c="ochre"></div>
+      <div class="key" data-c="white"></div>
+    </div>
+    <a id="home" href="https://www.decalux.art" aria-label="Decalux">
+      <svg viewBox="0 0 500 380" fill="none"><ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><path d="M220 152 C216 190 210 240 204 290" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/><path d="M268 155 C270 193 272 246 274 294" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/></svg>
+    </a>
+  </div>
+</body>
+</html>

@@ -64,6 +64,21 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
 /* ─────────── MINI ELEPHANT → APP ─────────── */
 #mini{position:relative;margin-top:clamp(1.2rem,3.5vh,2.6rem);width:clamp(48px,6.5vw,72px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.2s ease;cursor:pointer;z-index:2;outline:none;}
 #mini.on{opacity:1;pointer-events:auto;}
+
+#muses-mark{
+  position:fixed;left:22px;top:50%;transform:translateY(-50%);
+  width:42px;z-index:30;cursor:pointer;text-decoration:none;
+}
+#muses-mark svg{width:100%;height:auto;display:block;}
+#muses-mark span{
+  position:absolute;left:52px;top:50%;transform:translateY(-50%);
+  letter-spacing:0.34em;text-transform:uppercase;font-size:0.58rem;
+  color:rgba(245,242,234,0);white-space:nowrap;transition:color 0.4s ease;
+  font-family:Georgia,serif;
+}
+#muses-mark:hover span,#muses-mark:focus-visible span{color:rgba(245,242,234,0.85);}
+#flash{position:fixed;inset:0;background:#fffdf7;opacity:0;pointer-events:none;z-index:80;transition:opacity 0.18s ease;}
+#flash.on{opacity:1;}
 #mini > svg{display:block;width:100%;height:auto;transition:filter 0.45s ease;}
 #mini:hover > svg,#mini:focus-visible > svg{filter:brightness(1.5) drop-shadow(0 0 14px rgba(245,242,234,0.35));}
 
@@ -121,6 +136,16 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
 </style>
 </head>
 <body>
+<a id="muses-mark" href="/muses" aria-label="Muses">
+  <svg viewBox="0 0 500 380" fill="none" aria-hidden="true">
+    <ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="6"/>
+    <ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="6"/>
+    <path d="M220 152 C216 190 210 240 204 290" stroke="rgba(248,245,238,0.85)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M268 155 C270 193 272 246 274 294" stroke="rgba(248,245,238,0.85)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>
+  <span>Muses</span>
+</a>
+<div id="flash"></div>
 
 <!-- ─────────── THE ONE PAGE ─────────── -->
 <div id="stage">
@@ -400,7 +425,7 @@ async function intro(){
   await wait(1600);
   schop.style.transition='opacity 1.8s ease';
   schop.style.opacity='1';
-  await wait(5000);
+  await wait(10000);
   schop.style.transition='opacity 1.2s ease';
   schop.style.opacity='0';
   await wait(1400);
@@ -415,6 +440,12 @@ async function intro(){
   mini.classList.add('on');
 }
 intro();
+document.getElementById('muses-mark').addEventListener('click',function(e){
+  e.preventDefault();
+  var f=document.getElementById('flash');
+  f.classList.add('on');
+  setTimeout(function(){location.href='/muses';},220);
+});
 </script>
 </body>
 </html>
