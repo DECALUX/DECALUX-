@@ -317,6 +317,7 @@ function openSection(c){
   ovTitle.style.color=s.accent;
   ovTitle.style.display=s.title?'':'none';
   ovBody.innerHTML=s.body;
+  overlay.style.background=s.accent;
   ovPlanet.style.background=s.accent;
   ovPlanet.style.color=s.accent;
   ovPlanet.style.display=s.title?'':'none';
@@ -324,7 +325,7 @@ function openSection(c){
   overlayOpen=true;
   if(c==='white'){setTimeout(()=>{const t=document.getElementById('msg-text');if(t)t.focus();},420);}
 }
-function closeOverlay(){overlay.classList.remove('open');overlayOpen=false;}
+function closeOverlay(){overlay.classList.remove('open');overlayOpen=false;overlay.style.background='';}
 document.getElementById('ov-close').addEventListener('click',closeOverlay);
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeOverlay();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlayOpen)closeOverlay();});
