@@ -17,7 +17,9 @@
   }
   .roles{display:none;gap:clamp(2rem,6vw,5rem)}
   .roles.on{display:flex}
-  #home{position:fixed;bottom:22px;width:46px}
+  #big{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);opacity:0;pointer-events:none;transition:opacity 0.2s ease;z-index:20}
+  #big.on{opacity:1}
+  #big img{max-width:70vw;max-height:80vh}
   #home svg{width:100%;height:auto}
 </style>
 </head>
@@ -31,11 +33,18 @@
     <a class="role" href="/cinema">Directing</a>
     <a class="role" href="/c">Acting</a>
   </div>
+  <div id="big"><img src="/x/full.jpg" alt="" /></div>
   <a id="home" href="https://www.decalux.art" aria-label="Decalux">
     <svg viewBox="0 0 500 380" fill="none"><ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><path d="M220 152 C216 190 210 240 204 290" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/><path d="M268 155 C270 193 272 246 274 294" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/></svg>
   </a>
   <script>
-    document.getElementById('who').addEventListener('click',function(){
+    var t;
+    document.querySelector('.who img').addEventListener('mouseenter',function(){
+      var b=document.getElementById('big');
+      b.classList.add('on');
+      clearTimeout(t);
+      t=setTimeout(function(){b.classList.remove('on');},1000);
+    });
       this.style.display='none';
       document.getElementById('roles').classList.add('on');
     });
