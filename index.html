@@ -59,7 +59,8 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
 #keyboard.playable .key{cursor:pointer;outline:none;}
 
 /* name of the section under the hovered key */
-#key-label{height:1.3em;margin-top:clamp(0.9rem,2.2vh,1.5rem);font-size:0.6rem;letter-spacing:0.5em;text-transform:uppercase;color:rgba(245,242,234,0.45);opacity:0;transition:opacity 0.35s ease,color 0.35s ease;z-index:2;text-align:center;}
+#key-label{height:1.3em;margin-bottom:clamp(0.9rem,2.2vh,1.5rem);font-size:0.6rem;letter-spacing:0.5em;text-transform:uppercase;color:rgba(245,242,234,0.7);opacity:0;transition:opacity 0.35s ease,color 0.35s ease;z-index:2;text-align:center;}
+#key-planet{width:14px;height:14px;border-radius:50%;margin:clamp(1rem,2.4vh,1.6rem) auto 0;opacity:0;transition:opacity 0.35s ease,background 0.35s ease;box-shadow:0 0 12px currentColor;}
 
 /* ─────────── MINI ELEPHANT → APP ─────────── */
 #mini{position:relative;margin-top:clamp(1.2rem,3.5vh,2.6rem);width:clamp(48px,6.5vw,72px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.2s ease;cursor:pointer;z-index:2;outline:none;}
@@ -151,6 +152,7 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
 <!-- ─────────── THE ONE PAGE ─────────── -->
 <div id="stage">
 
+  <div id="key-label">&nbsp;</div>
   <div id="keyboard" aria-label="Decalux keyboard">
     <div class="key" data-c="red"><div class="key-dot"></div></div>
     <div class="key" data-c="orange"><div class="key-dot"></div></div>
@@ -164,7 +166,7 @@ body{width:100%;background:#000;font-family:'Georgia',serif;color:rgba(245,242,2
     <div class="key" data-c="white"><div class="key-dot"></div></div>
   </div>
 
-  <div id="key-label">&nbsp;</div>
+  <div id="key-planet"></div>
 
   <div id="mini" role="button" tabindex="0" aria-label="Download the Decalux app">
     <svg viewBox="0 0 500 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -232,6 +234,7 @@ const daliTxt=document.getElementById('dali-title');
 const schop=document.getElementById('schopenhauer');
 const mini=document.getElementById('mini');
 const label=document.getElementById('key-label');
+const planet=document.getElementById('key-planet');
 const overlay=document.getElementById('overlay');
 const ovBar=document.getElementById('ov-bar');
 const ovTitle=document.getElementById('ov-title');
@@ -364,6 +367,19 @@ function enablePlay(){
     k.setAttribute('tabindex','0');
     k.setAttribute('aria-label',SECTIONS[c].title);
     k.addEventListener('click',()=>playKey(k));
+    k.addEventListener('mouseenter',()=>{
+      const s=SECTIONS[c]; if(!s||!s.title)return;
+      label.textContent=s.title;
+      label.style.color=s.accent;
+      label.style.opacity='1';
+      planet.style.background=s.accent;
+      planet.style.color=s.accent;
+      planet.style.opacity='1';
+    });
+    k.addEventListener('mouseleave',()=>{
+      label.style.opacity='0';
+      planet.style.opacity='0';
+    });
     k.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();playKey(k);}});
   });
 }
