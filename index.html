@@ -346,7 +346,7 @@ function sendMessage(e){
 function playKey(k){
   const c=k.dataset.c;
   if(document.body.dataset.muses){
-    location.href={black:'/cinema',red:'/literature',orange:'/theatre',yellow:'/sound',green:'/architecture',teal:'/photography',blue:'/art',ochre:'/world',violet:'/education',white:'/m'}[c];
+    location.href={black:'/cinema',red:'/literature',orange:'/theatre',yellow:'/sound',green:'/architecture',teal:'/photography',blue:'/art',ochre:'/world',violet:'/education',white:'/x'}[c];
     return;
   }
   tone(NOTES[c]);

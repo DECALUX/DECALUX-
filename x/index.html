@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Management — Decalux</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#000;color:rgba(245,242,234,0.92);font-family:Georgia,serif}
+  body{display:flex;align-items:center;justify-content:center;gap:clamp(2rem,6vw,5rem)}
+  .who{display:flex;align-items:center;gap:14px;background:none;border:0;cursor:pointer;font-family:Georgia,serif}
+  .who img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:35% 40%}
+  .name,.role{
+    font-weight:400;letter-spacing:0.28em;text-transform:uppercase;
+    font-size:clamp(0.62rem,1.2vw,0.8rem);color:rgba(245,242,234,0.8);
+    text-decoration:none;background:none;border:0;font-family:Georgia,serif;cursor:pointer;
+  }
+  .roles{display:none;gap:clamp(2rem,6vw,5rem)}
+  .roles.on{display:flex}
+  #home{position:fixed;bottom:22px;width:46px}
+  #home svg{width:100%;height:auto}
+</style>
+</head>
+<body>
+  <button class="who" id="who">
+    <img src="/x/icon.jpg" alt="" />
+    <span class="name">Chauncey Alan</span>
+  </button>
+  <div class="roles" id="roles">
+    <a class="role" href="/literature">Writing</a>
+    <a class="role" href="/cinema">Directing</a>
+    <a class="role" href="/c">Acting</a>
+  </div>
+  <a id="home" href="https://www.decalux.art" aria-label="Decalux">
+    <svg viewBox="0 0 500 380" fill="none"><ellipse cx="250" cy="110" rx="72" ry="48" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><ellipse cx="316" cy="82" rx="36" ry="28" stroke="rgba(248,245,238,0.85)" stroke-width="4"/><path d="M220 152 C216 190 210 240 204 290" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/><path d="M268 155 C270 193 272 246 274 294" stroke="rgba(248,245,238,0.85)" stroke-width="3.5" fill="none"/></svg>
+  </a>
+  <script>
+    document.getElementById('who').addEventListener('click',function(){
+      this.style.display='none';
+      document.getElementById('roles').classList.add('on');
+    });
+  </script>
+</body>
+</html>
